@@ -78,6 +78,12 @@ export function createStrategy(): Bot {
   const seats = new Map<string, Seat>();
   const visited = new Set<string>();
   const buyPending = new Set<string>();
+  // Mints created in the last few slots, oldest first. Admission
+  // only ever looks at newborns, so scanning this short queue —
+  // never the whole launch history — keeps each batch cheap even
+  // when a replay carries hundreds of thousands of slots.
+  const young: { mint: string; createdSlot: number }[] = [];
+  let youngHead = 0;
 
   return {
     onBatch(state: BotState, batch: Batch): OrderInput[] {
@@ -101,6 +107,7 @@ export function createStrategy(): Bot {
               BigInt(event.virtual_token_reserves),
             ),
           });
+          young.push({ mint: event.mint, createdSlot: event.slot });
         } else if (event.event === 'TradeEvent') {
           const launch = launches.get(event.mint);
           if (!launch) continue;
@@ -172,7 +179,16 @@ export function createStrategy(): Bot {
       const room = state.hello.caps.max_open_positions - seatsTaken;
       if (room > 0 && orders.length < state.hello.caps.max_orders_per_batch) {
         const candidates: { mint: string; reserveSol: number; price: number }[] = [];
-        for (const [mint, launch] of launches) {
+        while (
+          youngHead < young.length &&
+          batch.slot - young[youngHead].createdSlot > MAX_AGE_SLOTS
+        ) {
+          youngHead += 1;
+        }
+        for (let i = youngHead; i < young.length; i += 1) {
+          const mint = young[i].mint;
+          const launch = launches.get(mint);
+          if (!launch) continue;
           if (visited.has(mint) || seats.has(mint)) continue;
           const age = batch.slot - launch.createdSlot;
           if (age < 0 || age > MAX_AGE_SLOTS) continue;
@@ -223,10 +239,16 @@ export function createStrategy(): Bot {
       }
 
       // Prune silhouettes that can never be admitted again and are
-      // not held, so a long replay stays lean.
-      if (launches.size > 4000) {
+      // not held, so a long replay stays lean. A held mint keeps
+      // its silhouette only for the creator-sale exit, which the
+      // batch scan above already recorded before pruning.
+      if (youngHead > 4096) {
+        young.splice(0, youngHead);
+        youngHead = 0;
+      }
+      if (launches.size > 8000) {
         for (const [mint, launch] of launches) {
-          if (batch.slot - launch.createdSlot > MAX_AGE_SLOTS && !seats.has(mint)) {
+          if (batch.slot - launch.createdSlot > MAX_HOLD_SLOTS + MAX_AGE_SLOTS && !seats.has(mint)) {
             launches.delete(mint);
           }
         }
