@@ -39,12 +39,17 @@ const TICKET_SOL = 0.025;
 const MIN_TICKET_SOL = 0.015; // below this, fees own the trade
 const MAX_ADMISSIONS_PER_BATCH = 2;
 
-// Exit rules, as fractions of the entry price.
-const TAKE_PROFIT = 0.07;
-const STOP_LOSS = -0.035;
-const TRAIL_ARM = 0.035; // peak gain that arms the trailing stop
-const TRAIL_GAP = 0.025; // exit this far under the peak
-const MAX_HOLD_SLOTS = 14;
+// Exit rules, as fractions of the entry price. The dev window
+// taught the first draft a lesson: harvesting at +7% with a 23%
+// win rate cannot clear roughly 3.3% of round-trip fees per
+// ticket. Winners here are rare and fat, so the take-profit sits
+// far out and the trailing stop, once armed, gives a runner room
+// to breathe instead of strangling it at the first wobble.
+const TAKE_PROFIT = 0.18;
+const STOP_LOSS = -0.04;
+const TRAIL_ARM = 0.06; // peak gain that arms the trailing stop
+const TRAIL_GAP = 0.04; // exit this far under the peak
+const MAX_HOLD_SLOTS = 30;
 
 const BUY_SLIPPAGE_BPS = 600;
 const SELL_SLIPPAGE_BPS = 900;

@@ -14,7 +14,7 @@ Tickets are 0.025 SOL, two admissions per batch at most, five seats at most, one
 
 ## How it leaves
 
-Every exit is mechanical: take profit at +7%, cut at −3.5%, a trailing stop that arms after a +3.5% peak and exits 2.5 points under the high-water mark, an instant exit the slot the creator sells, and a hard time stop after fourteen slots. No averaging down, no second visits, no hope.
+Every exit is mechanical: take profit far out at +18%, cut at −4%, a trailing stop that arms after a +6% peak and exits 4 points under the high-water mark, an instant exit the slot the creator sells, and a hard time stop after thirty slots. Winners in this market are rare and fat; harvesting them early cannot clear the round-trip fees, so runners get room. No averaging down, no second visits, no hope.
 
 The bot is fully deterministic — no clock, no randomness, no disk, no network — so the grader's two executions produce byte-identical action logs.
 
