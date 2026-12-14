@@ -48,11 +48,9 @@ const MIN_TICKET_SOL = 0.02; // below this, fees own the trade
 const MAX_ADMISSIONS_PER_BATCH = 2;
 
 // Exit rules, as fractions of the entry price. The dev window
-// taught the first draft a lesson: harvesting at +7% with a 23%
-// win rate cannot clear roughly 3.3% of round-trip fees per
-// ticket. Winners here are rare and fat, so the take-profit sits
-// far out and the trailing stop, once armed, gives a runner room
-// to breathe instead of strangling it at the first wobble.
+// tested the alternatives: a far-out +18% take-profit and a
+// momentum-chasing admission both lost more than this quick
+// harvest, so exits stay tight and mechanical.
 const TAKE_PROFIT = 0.07;
 const STOP_LOSS = -0.035;
 const TRAIL_ARM = 0.035; // peak gain that arms the trailing stop
@@ -149,6 +147,12 @@ export function createStrategy(): Bot {
         if (fill.status !== 'filled' && fill.side === 'buy') {
           seats.delete(fill.mint);
         }
+        if (fill.status !== 'filled' && fill.side === 'sell') {
+          // A refused or failed exit must not lock the seat for
+          // the rest of the replay: re-arm it for the next batch.
+          const seat = seats.get(fill.mint);
+          if (seat) seat.sellSent = false;
+        }
       }
       for (const mint of [...seats.keys()]) {
         if (!state.positions.has(mint) && !buyPending.has(mint)) {
@@ -159,6 +163,7 @@ export function createStrategy(): Bot {
       // Exits before admissions, so a freed seat can be reused in
       // the same batch only next slot — deliberately conservative.
       for (const [mint, seat] of seats) {
+        if (orders.length >= state.hello.caps.max_orders_per_batch) break;
         const holding = state.positions.get(mint);
         if (!holding || seat.sellSent) continue;
         const curve = state.curves.get(mint);
@@ -174,6 +179,7 @@ export function createStrategy(): Bot {
           gain <= STOP_LOSS ||
           (peakGain >= TRAIL_ARM && gain <= peakGain - TRAIL_GAP) ||
           creatorSoldNow.has(mint) ||
+          (launches.get(mint)?.creatorSold ?? false) ||
           held >= MAX_HOLD_SLOTS;
         if (shouldSell) {
           seat.sellSent = true;
