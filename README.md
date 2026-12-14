@@ -8,13 +8,13 @@ An entry for the [Pump.fun Paper Sprint: Sharpest 6h Trader Wins](https://make.f
 
 ## How it sifts
 
-A coin earns a buy only in its first six slots, and only once it has witnesses: the creator's opening buy stayed at or under 1 SOL, between one and six strangers are already in, the creator has not sold, outflow is still a small share of inflow, at least 2.5 SOL of real reserve backs the curve so the one-percent order ceiling permits a ticket worth its fees, and the price already sits between 1.1× and 2× of the opening print — momentum confirmed, but not already pumped past the interesting part. Pristine newborns nobody else wants are exactly what this sifter refuses.
+A coin earns a buy only in its first four slots, and only with a clean silhouette: the creator's opening buy stayed at or under 0.8 SOL, at most two strangers got in first, the creator has not sold, outflow is still a small share of inflow, at least 3.5 SOL of real reserve backs the curve so the one-percent order ceiling permits a ticket worth its fees, and the price still sits between 0.85× and 1.8× of the opening print — alive, but not already pumped past the interesting part. Chasing confirmed momentum was tested on the dev window and lost far faster: by then, we are the exit liquidity.
 
-Tickets are 0.025 SOL, two admissions per batch at most, five seats at most, one visit per mint. That rotation is sized to clear the twenty-coin round-trip guardrail while keeping total fee drag small against the right tail it is hunting.
+Tickets are 0.035 SOL, two admissions per batch at most, five seats at most, one visit per mint. That rotation is sized to clear the twenty-coin round-trip guardrail while keeping total fee drag small against the right tail it is hunting.
 
 ## How it leaves
 
-Every exit is mechanical: take profit at +10%, cut at −4%, a trailing stop that arms after a +5% peak and exits 3 points under the high-water mark, an instant exit the slot the creator sells, and a hard time stop after twenty slots. No averaging down, no second visits, no hope.
+Every exit is mechanical: take profit at +7%, cut at −3.5%, a trailing stop that arms after a +3.5% peak and exits 2.5 points under the high-water mark, an instant exit the slot the creator sells, and a hard time stop after fourteen slots. No averaging down, no second visits, no hope.
 
 The bot is fully deterministic — no clock, no randomness, no disk, no network — so the grader's two executions produce byte-identical action logs.
 

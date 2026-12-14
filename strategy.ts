@@ -25,24 +25,26 @@ import type { Batch, Bot, BotState, OrderInput } from './vendor/makefun-bot.ts';
 
 const LAMPORTS = 1_000_000_000;
 
-// Admission window and silhouette. The first draft bought pristine
-// newborns nobody else wanted and lost slowly; the dev window's
-// lesson is that a launch needs witnesses. So admission now waits
-// for proof of life — at least one stranger already in, price
-// already up double digits from the opening print — while still
-// refusing the greedy-dev, already-pumped shapes.
-const MAX_AGE_SLOTS = 6; // young, but old enough to show a pulse
-const MAX_CREATOR_BUY_SOL = 1.0; // a greedy dev buy poisons the float
-const MIN_EARLY_BUYERS = 1; // somebody else must want it too
-const MAX_EARLY_BUYERS = 6; // a crowd means we are the exit liquidity
-const MIN_REAL_RESERVE_SOL = 2.5; // so the 1% cap permits >= 0.025 SOL
-const MAX_SELL_SHARE = 0.2; // outflow vs inflow while young
-const MIN_RUNUP = 1.1; // price vs the opening print: momentum confirmed
-const MAX_RUNUP = 2.0; // already pumped: the tail is behind us
+// Admission window and silhouette. Two dev-window experiments
+// settled this shape: chasing confirmed momentum (price already
+// up double digits, a crowd already in) lost eight times faster,
+// because by then we are the exit liquidity; letting winners run
+// to +18% also lost more than harvesting early. What survives is
+// the original pristine-newborn silhouette, with a deeper reserve
+// floor so each ticket is bigger and the fixed priority fee is a
+// smaller share of it.
+const MAX_AGE_SLOTS = 4; // only newborns
+const MAX_CREATOR_BUY_SOL = 0.8; // a greedy dev buy poisons the float
+const MIN_EARLY_BUYERS = 0;
+const MAX_EARLY_BUYERS = 2; // strangers who beat us in
+const MIN_REAL_RESERVE_SOL = 3.5; // so the 1% cap permits >= 0.035 SOL
+const MAX_SELL_SHARE = 0.25; // outflow vs inflow while young
+const MIN_RUNUP = 0.85; // price vs the opening print
+const MAX_RUNUP = 1.8; // already pumped: the tail is behind us
 
 // Ticket sizing.
-const TICKET_SOL = 0.025;
-const MIN_TICKET_SOL = 0.015; // below this, fees own the trade
+const TICKET_SOL = 0.035;
+const MIN_TICKET_SOL = 0.02; // below this, fees own the trade
 const MAX_ADMISSIONS_PER_BATCH = 2;
 
 // Exit rules, as fractions of the entry price. The dev window
@@ -51,11 +53,11 @@ const MAX_ADMISSIONS_PER_BATCH = 2;
 // ticket. Winners here are rare and fat, so the take-profit sits
 // far out and the trailing stop, once armed, gives a runner room
 // to breathe instead of strangling it at the first wobble.
-const TAKE_PROFIT = 0.1;
-const STOP_LOSS = -0.04;
-const TRAIL_ARM = 0.05; // peak gain that arms the trailing stop
-const TRAIL_GAP = 0.03; // exit this far under the peak
-const MAX_HOLD_SLOTS = 20;
+const TAKE_PROFIT = 0.07;
+const STOP_LOSS = -0.035;
+const TRAIL_ARM = 0.035; // peak gain that arms the trailing stop
+const TRAIL_GAP = 0.025; // exit this far under the peak
+const MAX_HOLD_SLOTS = 14;
 
 const BUY_SLIPPAGE_BPS = 600;
 const SELL_SLIPPAGE_BPS = 900;
