@@ -8,9 +8,9 @@ An entry for the [Pump.fun Paper Sprint: Sharpest 6h Trader Wins](https://make.f
 
 ## How it sifts
 
-A coin earns a buy only in its first four slots, and only with a clean silhouette: the creator's opening buy stayed at or under 0.8 SOL, at most two strangers got in first, the creator has not sold, outflow is still a small share of inflow, at least 3.5 SOL of real reserve backs the curve so the one-percent order ceiling permits a ticket worth its fees, and the price still sits between 0.85× and 1.8× of the opening print — alive, but not already pumped past the interesting part. Chasing confirmed momentum was tested on the dev window and lost far faster: by then, we are the exit liquidity.
+A coin earns a buy only in its first four slots, and only with a clean silhouette: the creator's opening buy stayed at or under 0.8 SOL, at most two strangers got in first, the creator has not sold, outflow is still a small share of inflow, at least 3 SOL of real reserve backs the curve so the one-percent order ceiling permits a ticket worth its fees, and the price still sits between 0.85× and 1.8× of the opening print — alive, but not already pumped past the interesting part. Chasing confirmed momentum was tested on the dev window and lost far faster: by then, we are the exit liquidity.
 
-Tickets are 0.035 SOL, two admissions per batch at most, five seats at most, one visit per mint. That rotation is sized to clear the twenty-coin round-trip guardrail while keeping total fee drag small against the right tail it is hunting.
+Tickets are 0.03 SOL, two admissions per batch at most, five seats at most, one visit per mint. That rotation is sized to clear the twenty-coin round-trip guardrail while keeping total fee drag small against the right tail it is hunting.
 
 ## How it leaves
 

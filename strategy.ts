@@ -37,13 +37,13 @@ const MAX_AGE_SLOTS = 4; // only newborns
 const MAX_CREATOR_BUY_SOL = 0.8; // a greedy dev buy poisons the float
 const MIN_EARLY_BUYERS = 0;
 const MAX_EARLY_BUYERS = 2; // strangers who beat us in
-const MIN_REAL_RESERVE_SOL = 3.5; // so the 1% cap permits >= 0.035 SOL
+const MIN_REAL_RESERVE_SOL = 3.0; // so the 1% cap permits >= 0.03 SOL
 const MAX_SELL_SHARE = 0.25; // outflow vs inflow while young
 const MIN_RUNUP = 0.85; // price vs the opening print
 const MAX_RUNUP = 1.8; // already pumped: the tail is behind us
 
 // Ticket sizing.
-const TICKET_SOL = 0.035;
+const TICKET_SOL = 0.03;
 const MIN_TICKET_SOL = 0.02; // below this, fees own the trade
 const MAX_ADMISSIONS_PER_BATCH = 2;
 
